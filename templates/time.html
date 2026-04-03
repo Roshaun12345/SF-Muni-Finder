@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div id="display">
+  <div class="home-wrap text-center">
+    <h1 class="home-header">Arrivals for Stop {{ stop }}</h1>
+    <hr class="home-line">
+
+    <div id="bus-list">
+      {% if buses %}
+        {% for bus in buses %}
+        <div class="vehicle">
+          <h2>Line {{ bus.line }} - {{ bus.lineName }} ({{ bus.direction }})</h2>
+          <h3>Heading to {{ bus.directionn }}</h3>
+          {% if bus.wait < 0 %}
+            <p class="wait">Bus has recently departed</p>
+          {% else %}
+            <p class="wait">Arriving in {{ bus.wait }} min</p>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="vehicle">
+          <p>There are currently no active buses scheduled for this stop.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <p class="last-updated">Last updated: <span id="update-time"></span></p>
+  </div>
+</div>
+
+<script>
+  const stopId = "{{ stop }}";
+
+  function renderBuses(buses) {
+    const list = document.getElementById("bus-list");
+    if (buses.length === 0) {
+      list.innerHTML = '<div class="vehicle"><p>There are currently no active buses scheduled for this stop.</p></div>';
+      return;
+    }
+    list.innerHTML = buses.map(b => `
+      <div class="vehicle">
+        <h2>Line ${b.line} - ${b.lineName} (${b.direction})</h2>
+        <h3>Heading to ${b.directionn}</h3>
+        <p class="wait">${b.wait < 0 ? "Bus has recently departed" : "Arriving in " + b.wait + " min"}</p>
+      </div>
+    `).join("");
+  }
+
+  function refreshBuses() {
+    fetch(`/buses?stop_id=${stopId}`)
+      .then(r => r.json())
+      .then(data => {
+        renderBuses(data);
+        document.getElementById("update-time").textContent = new Date().toLocaleTimeString();
+      })
+      .catch(err => console.error("Failed to refresh:", err));
+  }
+
+  document.getElementById("update-time").textContent = new Date().toLocaleTimeString();
+  setInterval(refreshBuses, 30000);
+</script>
+{% endblock content %}

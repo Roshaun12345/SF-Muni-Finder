@@ -1,0 +1,106 @@
+{% extends "layout.html" %}
+
+{% block content %}
+   
+<div id="home">
+    <div class="home-wrap text-center">
+        <h1 class="home-header">Welcome To Bus Tracker</h1>
+        <h1 class="home-header">Your go-to source for real-time bus arrival updates!</h1>
+      
+    </div>
+</div>
+
+<!-- Flash messages will be displayed here -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="alert-container">
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div id="search">
+    <div class="container">
+      <div class="search-wrap text-center">
+        <h1>Find Your Bus</h1>
+        <hr class="line">
+        <div class="search-text">
+          <p>Search by stop name or enter a stop ID directly</p>
+          <div class="center-container">
+            <div class="autocomplete-wrapper">
+              <input
+                type="text"
+                id="stop-search"
+                placeholder="e.g. Market St &amp; Powell"
+                autocomplete="off"
+              >
+              <ul id="suggestions" class="suggestions-list"></ul>
+            </div>
+            <button onclick="goToStop()">Enter</button>
+          </div>
+          <br>
+          <p id="search-error" style="color:#ffdd88; display:none;">Please select a valid stop.</p>
+          <p><a href="{{ url_for('idss') }}">Browse all stop IDs</a></p>
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  let selectedStopId = null;
+
+  const input = document.getElementById("stop-search");
+  const list = document.getElementById("suggestions");
+
+  let debounceTimer;
+  input.addEventListener("input", () => {
+    selectedStopId = null;
+    clearTimeout(debounceTimer);
+    const q = input.value.trim();
+    if (!q) { list.innerHTML = ""; list.style.display = "none"; return; }
+    debounceTimer = setTimeout(() => {
+      fetch(`/search?q=${encodeURIComponent(q)}`)
+        .then(r => r.json())
+        .then(results => {
+          list.innerHTML = "";
+          if (results.length === 0) { list.style.display = "none"; return; }
+          results.forEach(s => {
+            const li = document.createElement("li");
+            li.textContent = `${s.name} (${s.id})`;
+            li.addEventListener("mousedown", () => {
+              selectedStopId = s.id;
+              input.value = `${s.name} (${s.id})`;
+              list.style.display = "none";
+            });
+            list.appendChild(li);
+          });
+          list.style.display = "block";
+        });
+    }, 250);
+  });
+
+  input.addEventListener("blur", () => {
+    setTimeout(() => { list.style.display = "none"; }, 150);
+  });
+
+  function goToStop() {
+    // allow direct stop ID entry too
+    if (!selectedStopId) {
+      const raw = input.value.trim();
+      if (raw) selectedStopId = raw;
+    }
+    if (!selectedStopId) {
+      document.getElementById("search-error").style.display = "";
+      return;
+    }
+    window.location.href = `/time?stop_id=${encodeURIComponent(selectedStopId)}`;
+  }
+</script>
+
+<footer></footer>
+
+{% endblock content %}

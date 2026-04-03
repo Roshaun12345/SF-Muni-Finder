@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+{% block content %}
+<div id="stops-page">
+  <div class="wrapper">
+    <div style="width: 90%; max-width: 1000px;">
+      <h1 style="font-family: 'Oswald'; text-align: center; margin-bottom: 20px;">All Stop IDs</h1>
+      <input
+        type="text"
+        id="stop-search"
+        placeholder="Search by stop name or ID..."
+        oninput="filterStops()"
+        style="width: 100%; padding: 10px; margin-bottom: 20px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px;"
+      >
+      <table class="stops-table">
+        <thead>
+          <tr>
+            <th>Stop ID</th>
+            <th>Location</th>
+          </tr>
+        </thead>
+        <tbody id="stop-rows">
+          {% for p in place %}
+          <tr data-id="{{ p.stop_id }}" data-name="{{ p.name }}">
+            <td>{{ p.stop_id }}</td>
+            <td>{{ p.name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p id="no-results" style="display:none; text-align:center; color:#888; margin-top:20px;">No stops match your search.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function filterStops() {
+    const query = document.getElementById("stop-search").value.toLowerCase();
+    const rows = document.querySelectorAll("#stop-rows tr");
+    let visible = 0;
+    rows.forEach(row => {
+      const id = row.dataset.id.toLowerCase();
+      const name = row.dataset.name.toLowerCase();
+      const match = id.includes(query) || name.includes(query);
+      row.style.display = match ? "" : "none";
+      if (match) visible++;
+    });
+    document.getElementById("no-results").style.display = visible === 0 ? "" : "none";
+  }
+</script>
+{% endblock content %}
