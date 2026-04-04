@@ -1,4 +1,4 @@
-# SF Muni Bus Tracker
+# MuniNow
 
 A real-time bus arrival tracker for the San Francisco Muni transit system. Search for any stop by name and see live arrival times, route info, and wait times for all upcoming buses.
 
