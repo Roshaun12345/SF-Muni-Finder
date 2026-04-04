@@ -27,7 +27,7 @@ cd SF-Muni-Finder
 
 **2. Install dependencies**
 ```bash
-pip install flask requests pytz python-dotenv
+pip install -r requirements.txt
 ```
 
 **3. Set up environment variables**

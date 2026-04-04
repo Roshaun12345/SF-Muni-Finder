@@ -69,8 +69,8 @@ h2 {
 
 /* Container for the About section */
 #search {
-  background-color: #458B74;
-  color: #fff;
+  background-color: #f9f9f9;
+  color: #333;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -83,26 +83,35 @@ h2 {
   margin: auto;
 }
 
+.search-card {
+  background-color: #e2e2e2;
+  border: 1px solid #ccc;
+  border-radius: 16px;
+  padding: 60px 50px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
 /* Style for h1 headers */
 h1 {
   font-family: 'Oswald';      /* Font family */
   text-align: center;         /* Centers the text */
 }
 
-/* Style for the orange line element */
+/* Style for the line element */
 .line {
-  margin: 30px auto 0;
-  width: 50%;
-  height: 2px;
-  background-color: orange;
+  margin: 16px auto 28px;
+  width: 60px;
+  height: 3px;
+  background-color: #458B74;
   border: none;
+  border-radius: 2px;
 }
 
 /* Text inside the search section */
 .search-text {
-  font-size: 23px;            /* Font size for the paragraph */
-  font-family: 'PT Serif', serif; /* Font family for the text */
-  text-align: justify;        /* Justifies the text */
+  font-size: 18px;
+  font-family: 'PT Serif', serif;
+  text-align: center;
 }
 
 /* Flexbox container for centering input and button */
@@ -116,7 +125,7 @@ h1 {
 
 .autocomplete-wrapper {
   position: relative;
-  width: 320px;
+  width: 420px;
 }
 
 .suggestions-list {
@@ -195,14 +204,21 @@ button:hover {
 
 /* Style for links */
 a {
-  color: #282829;              /* Link text color */
-  text-decoration: none;       /* Removes underline */
-  font-weight: bold;           /* Makes the text bold */
+  color: #282829;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-/* Hover effect for links */
 a:hover {
-  color: #0056b3;              /* Changes color on hover */
+  color: #0056b3;
+}
+
+.browse-link {
+  color: #458B74;
+}
+
+.browse-link:hover {
+  color: #0056b3;
 }
 
 
@@ -281,6 +297,22 @@ footer {
   min-height: 100vh;
   width: 100%;
   padding: 100px 20px 60px;
+}
+
+.arrivals-header {
+  font-family: 'Oswald';
+  font-size: 48px;
+  color: #2e2e2e;
+  margin-bottom: 8px;
+}
+
+.arrivals-line {
+  border: 0;
+  height: 3px;
+  width: 80px;
+  background-color: #458B74;
+  border-radius: 2px;
+  margin: 0 auto 30px;
 }
 
 .vehicle {

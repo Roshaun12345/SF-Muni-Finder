@@ -26,25 +26,26 @@
 <div id="search">
     <div class="container">
       <div class="search-wrap text-center">
-        <h1>Find Your Bus</h1>
-        <hr class="line">
-        <div class="search-text">
-          <p>Search by stop name or enter a stop ID directly</p>
-          <div class="center-container">
-            <div class="autocomplete-wrapper">
-              <input
-                type="text"
-                id="stop-search"
-                placeholder="e.g. Market St &amp; Powell"
-                autocomplete="off"
-              >
-              <ul id="suggestions" class="suggestions-list"></ul>
+        <div class="search-card">
+          <h1>Find Your Bus</h1>
+          <hr class="line">
+          <div class="search-text">
+            <p>Search by stop name or enter a stop ID directly</p>
+            <div class="center-container">
+              <div class="autocomplete-wrapper">
+                <input
+                  type="text"
+                  id="stop-search"
+                  placeholder="e.g. Market St &amp; Powell"
+                  autocomplete="off"
+                >
+                <ul id="suggestions" class="suggestions-list"></ul>
+              </div>
+              <button onclick="goToStop()">Enter</button>
             </div>
-            <button onclick="goToStop()">Enter</button>
+            <p id="search-error" style="color:#e05c5c; display:none;">Please select a valid stop.</p>
+            <p class="text-center mt-3"><a class="browse-link" href="{{ url_for('idss') }}">Browse all stop IDs</a></p>
           </div>
-          <br>
-          <p id="search-error" style="color:#ffdd88; display:none;">Please select a valid stop.</p>
-          <p><a href="{{ url_for('idss') }}">Browse all stop IDs</a></p>
         </div>
       </div>
     </div>
